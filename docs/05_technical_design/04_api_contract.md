@@ -19,7 +19,8 @@ Define initial API surfaces.
 ## Response Requirements
 
 - Q&A responses include answer text, citations, confidence, limitations, and query ID.
-- Comparison responses include structured themes, classifications, citations, limitations, and query ID.
+- Comparison responses include structured themes, classifications, citations, and limitations.
+- The current `POST /comparisons/risk-factors` route is a temporary contract that returns a limitation until filing retrieval is connected in a later task.
 - Error responses include a clear message and machine-readable code.
 
 ## Key Decisions

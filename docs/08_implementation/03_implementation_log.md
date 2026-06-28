@@ -62,6 +62,14 @@ Record implementation history.
 - Added focused Q&A service tests, verified the expected import failure first, then verified the service returns the low-confidence fallback and retrieved-context answer shape.
 - Confirmed the full backend test suite still passes after the new route and schema additions.
 
+### 2026-06-28: Risk comparison service and temporary comparison API implemented
+
+- Added `app.schemas.comparisons` with request and response models for the risk comparison contract.
+- Added `app.services.comparison` with `RiskTheme` and `compare_risk_factors()` so later tasks can pass retrieved chunks into the comparison workflow.
+- Added `app.api.comparisons` and registered it in `app.main` to expose the temporary `POST /comparisons/risk-factors` route required by the task brief.
+- Added focused comparison tests, verified the expected import failure first, then verified the service detects the added artificial intelligence theme and the route returns the temporary limitation payload.
+- Updated the API contract to note that comparison responses currently return limitations until retrieval is wired in.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
