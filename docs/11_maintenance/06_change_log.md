@@ -13,6 +13,13 @@ Record notable project changes.
 - Defined the local configuration contract and repository hygiene baseline.
 - Added `.env.example`, `README.md`, and ignore rules for local build and cache artifacts.
 
+## 2026-06-29
+
+- Verified the MVP foundation with the full backend test suite and the frontend production build.
+- Ran the marker scan with generated dependency and build directories excluded and found no tracked file markers.
+- Recorded the Docker runtime limitation for this environment instead of claiming an unverified local container startup.
+- Updated the test summary, manual verification checklist, implementation log, and known issues to match the verified state.
+
 ## Key Decisions
 
 - Change log entries should stay concise and factual.

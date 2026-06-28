@@ -91,6 +91,16 @@ Record implementation history.
 - Verified the frontend production build with `npm run build` from `frontend/`.
 - Attempted `docker compose up --build`, but Docker Desktop/daemon access was unavailable in this environment.
 
+### 2026-06-29: Task 11 verification and documentation updates completed
+
+- Re-ran the full backend test suite with `..\.venv\Scripts\python.exe -m pytest -v` from `backend/` and confirmed all 11 tests passed.
+- Re-ran the frontend production build with `npm run build` from `frontend/` and confirmed the Next.js build completed successfully.
+- Ran the marker scan with generated dependency and build directories excluded and confirmed no tracked project-file matches.
+- Updated `docs/09_testing/05_test_summary.md` with the current verification status table and the Docker runtime limitation for this environment.
+- Updated `docs/09_testing/06_manual_verification_checklist.md` to reflect the demo-ready verification checklist.
+- Updated `docs/11_maintenance/01_known_issues.md` and `docs/11_maintenance/06_change_log.md` to match the current MVP foundation state.
+- Recorded the task report in `.superpowers/sdd/task-11-report.md`.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
