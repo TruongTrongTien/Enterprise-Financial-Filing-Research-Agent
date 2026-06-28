@@ -54,6 +54,14 @@ Record implementation history.
 - Added focused retrieval tests, verified the expected import failure first, then verified citation shaping and shared-term scoring pass.
 - Kept citation formatting in services so later Q&A and comparison code can reuse the same stable citation shape.
 
+### 2026-06-28: Q&A service and temporary questions API implemented
+
+- Added `app.schemas.questions` with the request and response contracts for the Q&A endpoint.
+- Added `app.services.qa` with `AnswerResult` and `answer_question()` so later tasks can pass retrieved chunks into the service without changing the API contract.
+- Added `app.api.questions` and registered it in `app.main` to expose the temporary `POST /questions` route required by the task brief.
+- Added focused Q&A service tests, verified the expected import failure first, then verified the service returns the low-confidence fallback and retrieved-context answer shape.
+- Confirmed the full backend test suite still passes after the new route and schema additions.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
