@@ -9,16 +9,18 @@ Define initial API surfaces.
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /health` | Check backend health. |
-| `GET /companies` | List available companies. |
-| `GET /companies/{ticker}/filings` | List ingested filings for a ticker. |
-| `POST /filings/ingest` | Ingest controlled filing data. |
-| `POST /questions` | Answer a question against a selected filing. |
+| `GET /companies` | Planned: list available companies after repository and route wiring is added. |
+| `GET /companies/{ticker}/filings` | Planned: list ingested filings for a ticker after repository and route wiring is added. |
+| `POST /filings/ingest` | Planned: ingest controlled filing data after persistence route wiring is added. |
+| `POST /questions` | Temporary foundation route for question submission. |
 | `POST /comparisons/risk-factors` | Compare risk factors across two filings. |
-| `GET /queries` | List recent query history. |
+| `GET /queries` | Planned: list recent query history after query logging and route wiring are added. |
 
 ## Response Requirements
 
-- Q&A responses include answer text, citations, confidence, limitations, and query ID.
+- Current `POST /questions` responses include `answer`, `citations`, `confidence`, and `limitations`.
+- Current `POST /questions` is intentionally temporary: it calls the fallback Q&A service without retrieval or database wiring, so it currently returns an insufficient-evidence response instead of cited filing answers.
+- Query ID and query history are planned for a later milestone and are not part of the current foundation response contract.
 - Comparison responses include structured themes, classifications, citations, and limitations.
 - The current `POST /comparisons/risk-factors` route is a temporary contract that returns a limitation until filing retrieval is connected in a later task.
 - Error responses include a clear message and machine-readable code.
@@ -33,7 +35,7 @@ Define initial API surfaces.
 
 ## Risks
 
-- API contracts may change after implementation planning.
+- Temporary foundation routes can be mistaken for fully wired MVP behavior unless the deferred pieces stay explicitly documented.
 
 ## Impact On Later Stages
 

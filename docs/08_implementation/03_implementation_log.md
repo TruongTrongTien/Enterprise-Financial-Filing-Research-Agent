@@ -101,6 +101,13 @@ Record implementation history.
 - Updated `docs/11_maintenance/01_known_issues.md` and `docs/11_maintenance/06_change_log.md` to match the current MVP foundation state.
 - Recorded the task report in `.superpowers/sdd/task-11-report.md`.
 
+### 2026-06-29: Final review fixes for local frontend integration completed
+
+- Added `Settings.cors_allowed_origins` in `backend/app/core/config.py` with explicit local frontend defaults and registered FastAPI `CORSMiddleware` in `backend/app/main.py`.
+- Added route-level backend coverage in `backend/tests/test_qa.py` for the current `POST /questions` insufficient-evidence response and the `http://localhost:3000` preflight request.
+- Updated the API contract, configuration doc, known issues, and manual verification checklist to mark `/questions`, query history, and other unwired behaviors as temporary or deferred instead of current.
+- Re-ran the backend suite and frontend production build after the fixes, then prepared the final review report in `.superpowers/sdd/final-review-fix-report.md`.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
@@ -118,6 +125,7 @@ Record implementation history.
 - The MVP embedding field is a text placeholder, so a follow-up migration will be needed when vector storage is wired in.
 - The frontend uses manually entered filing IDs until the filing list endpoint is available.
 - Docker verification can be blocked when the local Docker daemon or Docker Desktop is unavailable in the workspace.
+- Browser-to-API integration depends on the documented local origins remaining aligned with frontend development URLs.
 
 ## Impact On Later Stages
 

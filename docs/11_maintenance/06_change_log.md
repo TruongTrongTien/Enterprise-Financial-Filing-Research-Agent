@@ -19,6 +19,9 @@ Record notable project changes.
 - Ran the marker scan with generated dependency and build directories excluded and found no tracked file markers.
 - Recorded the Docker runtime limitation for this environment instead of claiming an unverified local container startup.
 - Updated the test summary, manual verification checklist, implementation log, and known issues to match the verified state.
+- Enabled explicit local frontend-to-backend CORS support for the FastAPI app.
+- Added route-level `/questions` limitation coverage and localhost preflight coverage.
+- Marked temporary foundation API behavior and deferred query history/listing features explicitly in the API contract and maintenance docs.
 
 ## Key Decisions
 

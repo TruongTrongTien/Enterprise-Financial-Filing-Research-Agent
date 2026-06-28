@@ -18,9 +18,13 @@ MVP foundation verification was run locally.
 ## Verification Evidence
 
 - Command: `cd backend && ..\.venv\Scripts\python.exe -m pytest -v`
-- Result: `11 passed in 0.55s`
+- Result: `13 passed in 0.60s`
 - Command: `cd frontend && npm run build`
 - Result: Next.js production build completed successfully
+- Command: `git -c safe.directory=D:/new-project/.worktrees/mvp-implementation ls-files .superpowers` run from the worktree root
+- Result: No tracked files under `.superpowers`
+- Command: `git -c safe.directory=D:/new-project/.worktrees/mvp-implementation status --short` run from the worktree root
+- Result: Only intended tracked changes are present before commit
 - Command: `powershell -NoProfile -Command "$terms = @(('T'+'BD'),('TO'+'DO'),('FIX'+'ME'),('implement'+' later'),('fill in'+' details'),('add'+' appropriate')); Get-ChildItem . -Recurse -File -Exclude package-lock.json | Select-String -Pattern $terms"` run from the worktree root
 - Result: No matches in tracked project files; exit code `1`
 - Command: `docker compose up --build` run from the worktree root
