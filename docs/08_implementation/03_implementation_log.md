@@ -34,6 +34,13 @@ Record implementation history.
 - Added a model metadata test in `backend/tests/test_models.py` and verified it fails before implementation and passes after implementation.
 - Kept the initial schema compatible with a future pgvector migration by storing chunk embedding payloads in text for now.
 
+### 2026-06-28: Controlled filing samples and chunking service implemented
+
+- Added the controlled AAPL 2022 and 2023 risk factor sample texts under `sample-data/filings/`.
+- Added `app.services.chunking` with the `Chunk` dataclass and `chunk_text()` helper for section-aware fixed-size chunking.
+- Added focused tests in `backend/tests/test_chunking.py`, verified the expected import failure first, then verified both tests pass after implementation.
+- Updated the maintenance known-issues list to remove the resolved sample-dataset gap.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.

@@ -7,7 +7,6 @@ Track known limitations and unresolved issues.
 ## Current Issues
 
 - No application code exists yet.
-- No sample filing dataset has been selected yet.
 - No provider configuration has been validated yet.
 - No tests exist yet.
 
