@@ -83,6 +83,14 @@ Record implementation history.
 - Confirmed the Next.js app builds successfully and opens directly into the research workspace.
 - Prepared the Task 9 delivery report in `.superpowers/sdd/task-9-report.md`.
 
+### 2026-06-29: Task 10 Docker Compose local runtime implemented
+
+- Added `backend/Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml` to define the local runtime for the API, UI, and Postgres.
+- Updated `README.md`, `docs/10_deployment/01_deployment_plan.md`, and `docs/11_maintenance/04_operations_runbook.md` with the Compose startup flow and expected local URLs.
+- Verified the backend test suite with `..\.venv\Scripts\python.exe -m pytest tests` from `backend/`.
+- Verified the frontend production build with `npm run build` from `frontend/`.
+- Attempted `docker compose up --build`, but Docker Desktop/daemon access was unavailable in this environment.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
@@ -99,6 +107,7 @@ Record implementation history.
 - Running the pinned backend stack on the host Python 3.14 interpreter is not reliable in this workspace.
 - The MVP embedding field is a text placeholder, so a follow-up migration will be needed when vector storage is wired in.
 - The frontend uses manually entered filing IDs until the filing list endpoint is available.
+- Docker verification can be blocked when the local Docker daemon or Docker Desktop is unavailable in the workspace.
 
 ## Impact On Later Stages
 

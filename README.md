@@ -13,9 +13,15 @@ This project is a portfolio-grade AI research assistant for public company filin
 ## Local Setup
 
 1. Copy `.env.example` to `.env`.
-2. Replace Azure OpenAI example values in `.env`.
+2. Replace the Azure OpenAI example values in `.env` with local or real values.
 3. Run `docker compose up --build`.
 4. Open `http://localhost:3000`.
+
+### Services
+
+- Frontend: `http://localhost:3000`
+- Backend health: `http://localhost:8000/health`
+- Postgres: `localhost:5432`
 
 ## Documentation
 
