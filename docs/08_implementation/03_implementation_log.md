@@ -48,6 +48,12 @@ Record implementation history.
 - Added `backend/tests/conftest.py` with a reusable in-memory SQLite session fixture for backend database tests.
 - Added the ingestion persistence test, verified the expected import failure first, then verified the service persists the company, filing, and chunk records.
 
+### 2026-06-28: Retrieval scoring and citation formatting implemented
+
+- Added `app.services.retrieval` with `Citation` and `RetrievedChunk` dataclasses plus `score_text()` and `format_citation()`.
+- Added focused retrieval tests, verified the expected import failure first, then verified citation shaping and shared-term scoring pass.
+- Kept citation formatting in services so later Q&A and comparison code can reuse the same stable citation shape.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
