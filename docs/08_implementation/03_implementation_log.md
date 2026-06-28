@@ -70,6 +70,19 @@ Record implementation history.
 - Added focused comparison tests, verified the expected import failure first, then verified the service detects the added artificial intelligence theme and the route returns the temporary limitation payload.
 - Updated the API contract to note that comparison responses currently return limitations until retrieval is wired in.
 
+### 2026-06-28: Next.js research workspace scaffolded
+
+- Added the `frontend/` Next.js workspace with App Router entrypoints, API client, shared types, and reusable answer/comparison components.
+- Built the first-screen research workspace so the app opens directly into single-company filing Q&A and year-over-year risk comparison.
+- Styled the workspace to follow the project Apple-style guidance: parchment canvas, white utility cards, SF Pro system stack, blue pill actions, 18px radii, and no decorative gradients or shadows.
+- Verified `npm install` completed and `npm run build` passed for the frontend after scaffolding.
+
+### 2026-06-29: Task 9 frontend verification completed
+
+- Re-verified the frontend worktree with `npm install` and `npm run build` from `frontend/`.
+- Confirmed the Next.js app builds successfully and opens directly into the research workspace.
+- Prepared the Task 9 delivery report in `.superpowers/sdd/task-9-report.md`.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
@@ -85,6 +98,7 @@ Record implementation history.
 
 - Running the pinned backend stack on the host Python 3.14 interpreter is not reliable in this workspace.
 - The MVP embedding field is a text placeholder, so a follow-up migration will be needed when vector storage is wired in.
+- The frontend uses manually entered filing IDs until the filing list endpoint is available.
 
 ## Impact On Later Stages
 

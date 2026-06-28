@@ -7,13 +7,14 @@ Define the MVP frontend.
 ## Design
 
 The frontend will be a Next.js app focused on the actual research workflow, not a marketing landing page.
+The visual language should follow the Apple-style guidance in `DESIGN.md`: light parchment canvas, white utility cards, SF Pro system font stack, quiet blue accent, 17px body text, 18px utility radii, and no decorative shadows or gradients.
 
 ## Screens
 
-- Main research workspace with ticker and filing selectors.
+- Main research workspace with ticker and filing ID inputs.
 - Q&A panel with question input, answer, citations, confidence, and limitations.
-- Year-over-year comparison panel with filing selectors and risk theme table.
-- Query history panel for recent questions and comparisons.
+- Year-over-year comparison panel with base/comparison filing ID inputs and risk theme table.
+- Query history panel remains deferred for the MVP.
 
 ## Key Decisions
 
@@ -22,7 +23,7 @@ The frontend will be a Next.js app focused on the actual research workflow, not 
 
 ## Assumptions
 
-- Users can select from ingested filings in the MVP.
+- Users can work from manually entered filing IDs until the filing list endpoint is added.
 
 ## Risks
 
