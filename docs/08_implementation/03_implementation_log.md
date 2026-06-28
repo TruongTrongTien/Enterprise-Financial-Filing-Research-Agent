@@ -41,6 +41,13 @@ Record implementation history.
 - Added focused tests in `backend/tests/test_chunking.py`, verified the expected import failure first, then verified both tests pass after implementation.
 - Updated the maintenance known-issues list to remove the resolved sample-dataset gap.
 
+### 2026-06-28: Ingestion repository and filing persistence service implemented
+
+- Added `app.repositories.filings` with company lookup, filing persistence, and chunk persistence helpers.
+- Added `app.services.ingestion` with the `FilingInput` dataclass and `ingest_filing()` orchestration for company, filing, and chunk writes.
+- Added `backend/tests/conftest.py` with a reusable in-memory SQLite session fixture for backend database tests.
+- Added the ingestion persistence test, verified the expected import failure first, then verified the service persists the company, filing, and chunk records.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
