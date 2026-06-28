@@ -6,19 +6,25 @@ Summarize verification results.
 
 ## Current Status
 
-No application tests have been run because implementation has not started.
+The Task 2 health check passes in the project-local `.venv` using Python 3.12.2.
+
+## Verification Evidence
+
+- Command: `..\.venv\Scripts\python.exe -m pytest tests/test_health.py -v` run from `backend/`
+- Result: `1 passed in 0.47s`
 
 ## Key Decisions
 
-- Future summaries must include commands, results, failures, and skipped checks.
+- The backend test stack is installed in `.venv`, not in the user-level Python environment.
+- The health check is the first automated verification for the backend scaffold.
 
 ## Assumptions
 
-- Documentation review is the only verification available at this stage.
+- Later backend tests will follow the same venv-based execution pattern.
 
 ## Risks
 
-- Test summary must not claim passing checks before tests exist.
+- The default Python 3.14 interpreter in this workspace cannot reliably build the pinned FastAPI stack.
 
 ## Impact On Later Stages
 
