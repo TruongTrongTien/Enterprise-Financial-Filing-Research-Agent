@@ -9,7 +9,8 @@ Capture initial test cases.
 - Chunking preserves ticker, filing type, fiscal year, section name, and source URL.
 - Empty question is rejected.
 - Unknown ticker returns not found.
-- Q&A response includes answer, citations, limitations, and query ID.
+- Current Q&A route response includes answer, citations, confidence, and limitations.
+- Query ID is deferred until query logging is connected to API responses.
 - Insufficient evidence returns a limitation.
 - Comparison rejects filings from different tickers.
 - Comparison response includes theme, classification, summary, and citations.
