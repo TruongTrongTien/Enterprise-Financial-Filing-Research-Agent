@@ -10,6 +10,8 @@ Record notable project changes.
 - Approved MVP direction: portfolio MVP with production-style architecture.
 - Approved headline workflows: citation-grounded filing Q&A and year-over-year risk comparison.
 - Approved stack: Python FastAPI, React/Next.js, Postgres, Docker, Azure OpenAI-compatible API.
+- Defined the local configuration contract and repository hygiene baseline.
+- Added `.env.example`, `README.md`, and ignore rules for local build and cache artifacts.
 
 ## Key Decisions
 
