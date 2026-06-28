@@ -26,18 +26,29 @@ Record implementation history.
 - Verified `GET /health` returns the exact service status payload required by the task.
 - Verified the app works from the backend working directory with the project-local Python 3.12 venv.
 
+### 2026-06-28: Database models and session layer implemented
+
+- Added the environment-driven backend settings contract in `backend/app/core/config.py`.
+- Added the SQLAlchemy declarative base and session factory in `backend/app/db/base.py` and `backend/app/db/session.py`.
+- Added the MVP ORM models for `companies`, `filings`, `document_chunks`, and `query_logs` in `backend/app/db/models.py`.
+- Added a model metadata test in `backend/tests/test_models.py` and verified it fails before implementation and passes after implementation.
+- Kept the initial schema compatible with a future pgvector migration by storing chunk embedding payloads in text for now.
+
 ## Key Decisions
 
 - Implementation remains aligned to the approved docs and Task 2 brief.
 - Project-local virtual environments are required for this Python 3.14 host because the pinned stack installs cleanly on Python 3.12 but not on the default interpreter.
+- Database access is centralized through a single SQLAlchemy session factory.
 
 ## Assumptions
 
 - Later backend tasks will continue using the same project-local venv approach.
+- The session layer will be consumed by repositories, not route handlers.
 
 ## Risks
 
 - Running the pinned backend stack on the host Python 3.14 interpreter is not reliable in this workspace.
+- The MVP embedding field is a text placeholder, so a follow-up migration will be needed when vector storage is wired in.
 
 ## Impact On Later Stages
 

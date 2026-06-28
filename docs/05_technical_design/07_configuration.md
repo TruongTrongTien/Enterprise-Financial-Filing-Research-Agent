@@ -20,6 +20,8 @@ Define configuration contracts for local setup.
 
 - Azure OpenAI-compatible API is the default provider target.
 - Secrets must not be committed.
+- `Settings.database_url` defaults to an in-memory SQLite URL for local task bootstrap, but production and integration use Postgres through `DATABASE_URL`.
+- Provider settings remain environment-driven through `pydantic-settings`.
 
 ## Assumptions
 

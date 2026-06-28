@@ -10,18 +10,14 @@ Define initial database entities.
 | --- | --- |
 | companies | Ticker and company metadata. |
 | filings | Filing metadata and ingestion status. |
-| filing_sections | Section names and offsets when available. |
-| document_chunks | Chunk text and metadata. |
-| chunk_embeddings | Embedding vectors or vector-ready storage. |
-| queries | User query metadata and status. |
-| query_retrievals | Retrieved chunk references and scores. |
-| answers | Generated answer text and response metadata. |
-| evaluations | Manual or automated quality records. |
+| document_chunks | Chunk text, section name, ordering, and embedding-ready payload. |
+| query_logs | User query metadata, response payload, and latency. |
 
 ## Key Decisions
 
-- Store chunks and citations as inspectable records.
-- Keep schema compatible with pgvector.
+- Store chunks and query records as inspectable tables in the MVP.
+- Keep chunk embedding storage compatible with a later pgvector migration.
+- The initial ORM layer focuses on `companies`, `filings`, `document_chunks`, and `query_logs`.
 
 ## Assumptions
 
