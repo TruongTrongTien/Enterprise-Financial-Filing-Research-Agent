@@ -368,21 +368,6 @@ Manual demo acceptance:
 - No broad SEC ingestion workflow.
 - Azure OpenAI live testing depends on local credentials and a deployed model.
 
-## Documentation Updates Required During Implementation
-
-Implementation must update:
-
-- `docs/02_requirements/01_functional_requirements.md`
-- `docs/02_requirements/05_acceptance_criteria.md`
-- `docs/04_solution_architecture/01_architecture_overview.md`
-- `docs/05_technical_design/01_backend_design.md`
-- `docs/05_technical_design/02_frontend_design.md`
-- `docs/05_technical_design/03_database_design.md`
-- `docs/05_technical_design/04_api_contract.md`
-- `docs/08_implementation/03_implementation_log.md`
-- `docs/09_testing/03_test_cases.md`
-- `docs/11_maintenance/04_operations_runbook.md`
-
 ## Definition of Done
 
 Milestone 2 is done when:
