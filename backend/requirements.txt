@@ -6,3 +6,4 @@ sqlalchemy
 psycopg
 pytest
 httpx
+openai
