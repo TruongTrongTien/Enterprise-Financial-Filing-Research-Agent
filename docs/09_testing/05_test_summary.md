@@ -57,3 +57,12 @@ Each milestone should update this file with actual verification evidence.
 - Frontend build: passed.
 - Docker Compose: verify manually when Docker daemon is available.
 - Azure OpenAI live planner: verify only when credentials and deployment names are configured.
+
+
+## 2026-06-29 Milestone 3 Verification (Frontend reskin)
+
+- Backend tests: **31 passed** (`..\\.venv\\Scripts\\python.exe -m pytest tests -q` from `backend/`).
+- Frontend type-check: **clean** (`npx tsc --noEmit` from `frontend/`).
+- Frontend production build: **passed** (`NEXT_DIST_DIR=.next-build npm run build` from `frontend/`). Output: 3 static routes (`/`, `/_not-found`). Compiled in ~3.2s.
+- Note: a fresh `distDir` (`.next-build`) was used because the original `.next/` had stale Windows file locks (Access Denied on every file even with no Node processes running). The `distDir` override is now configurable via `NEXT_DIST_DIR` in `next.config.ts`.
+- Manual three-region walkthrough is still recommended before M4 demo capture.
