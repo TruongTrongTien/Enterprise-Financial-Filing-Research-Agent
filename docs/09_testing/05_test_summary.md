@@ -49,3 +49,11 @@ MVP foundation verification was run locally.
 ## Impact On Later Stages
 
 Each milestone should update this file with actual verification evidence.
+
+
+## 2026-06-29 Milestone 2 Verification
+
+- Backend tests: passed (29 tests).
+- Frontend build: passed.
+- Docker Compose: verify manually when Docker daemon is available.
+- Azure OpenAI live planner: verify only when credentials and deployment names are configured.
