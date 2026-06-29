@@ -32,3 +32,8 @@ The backend will be a FastAPI service with thin routers and testable application
 ## Impact On Later Stages
 
 Implementation planning must define package names and service interfaces.
+
+
+## Milestone 2 Backend Agent Design
+
+`POST /chat` delegates to `AgentOrchestrator`. The orchestrator loads conversation memory, calls the configured planner, executes registered filing tools, writes a final answer, verifies citation support, persists messages and memory, and returns the technical trace.

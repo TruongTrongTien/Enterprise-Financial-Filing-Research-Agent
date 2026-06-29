@@ -18,6 +18,11 @@ Define what the MVP must do.
 | FR-008 | The system shall classify comparison results as added, removed, changed, or unchanged when supported. |
 | FR-009 | The system shall log query inputs, retrieved chunks, model configuration, latency, and token or cost metadata when available. |
 | FR-010 | The system shall run locally through Docker Compose. |
+| FR-011 | The system shall provide a chat-first analyst endpoint for filing research requests. |
+| FR-012 | The system shall let an LLM planner choose from registered filing tools. |
+| FR-013 | The system shall persist chat messages and structured research context. |
+| FR-014 | The system shall return a technical trace for planner, tool, writer, verifier, and memory steps. |
+| FR-015 | The system shall verify whether final answers have citation support. |
 
 ## Key Decisions
 

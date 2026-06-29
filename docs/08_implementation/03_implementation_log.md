@@ -130,3 +130,11 @@ Record implementation history.
 ## Impact On Later Stages
 
 Future entries should reference milestone, files changed, tests run, and documentation updates.
+
+
+## 2026-06-29 Milestone 2 Agent Implementation
+
+- Added chat-first agent architecture with planner abstraction, tool registry, memory, trace, answer writer, and verifier.
+- Added `POST /chat`.
+- Added chat-first frontend workspace.
+- Automated tests use fake planners; Azure OpenAI live verification remains credential-dependent.

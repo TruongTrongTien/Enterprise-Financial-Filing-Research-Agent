@@ -40,3 +40,10 @@ Define initial API surfaces.
 ## Impact On Later Stages
 
 API tests should verify success and error response shapes.
+
+
+## POST /chat
+
+Request fields: `conversation_id` and `message`.
+
+Response fields: `conversation_id`, `assistant_message`, `citations`, `verification`, `technical_trace`, `memory`, and `limitations`.

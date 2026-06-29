@@ -16,6 +16,10 @@ Capture initial test cases.
 - Comparison response includes theme, classification, summary, and citations.
 - Provider failure returns a safe error and logs failure.
 
+| TC-AGENT-001 | Chat route response shape | Submit `POST /chat` with a natural-language filing request. | Response includes answer, citations, verification, trace, memory, and limitations. |
+| TC-AGENT-002 | Tool validation | Planner returns an unknown tool. | Orchestrator rejects the tool and records the failure in trace. |
+| TC-AGENT-003 | Memory follow-up | Ask a comparison question, then ask a follow-up without ticker or years. | Agent reuses structured memory context. |
+
 ## Key Decisions
 
 - Test cases start from requirements and edge cases.

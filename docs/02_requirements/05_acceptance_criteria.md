@@ -15,6 +15,10 @@ Define conditions for MVP completion.
 - Unit tests cover chunking, citation formatting, and comparison result shaping.
 - API tests cover filing listing, Q&A, and comparison.
 - Documentation explains setup, architecture, limitations, and test strategy.
+- Chat endpoint returns assistant answer, citations, verification status, technical trace, memory context, and limitations.
+- Agent tool execution rejects unknown tools and invalid tool arguments.
+- Conversation memory supports a follow-up question that reuses ticker and year context.
+- Frontend renders chat thread, technical trace, memory context, citations, and error states.
 
 ## Key Decisions
 

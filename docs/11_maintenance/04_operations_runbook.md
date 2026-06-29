@@ -290,3 +290,9 @@ Update this runbook whenever any of these change:
 - Docker Compose service definition.
 - Test command.
 - Known repo status after a merge or release.
+
+
+
+## Chat Agent Verification
+
+Use `POST /chat` to verify the Milestone 2 agent response shape. Live Azure OpenAI planner verification requires local provider credentials. Automated tests use fake planners for deterministic behavior.

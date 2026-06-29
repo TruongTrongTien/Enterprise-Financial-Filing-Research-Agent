@@ -30,3 +30,8 @@ Define initial database entities.
 ## Impact On Later Stages
 
 Configuration docs must record embedding model and vector dimension.
+
+
+## Milestone 2 Memory Tables
+
+Milestone 2 adds conversations, chat messages, research memory, and agent traces. Chat messages preserve the full turn history. Research memory stores structured context such as ticker, selected years, selected filings, sections, last tool, retrieved chunk IDs, and unresolved clarification.

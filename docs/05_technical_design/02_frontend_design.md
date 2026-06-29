@@ -32,3 +32,8 @@ The visual language should follow the Apple-style guidance in `DESIGN.md`: light
 ## Impact On Later Stages
 
 UI/UX docs must define states for empty data, loading, errors, and insufficient evidence.
+
+
+## Milestone 2 Chat Workspace
+
+The frontend uses a chat-first workspace. The main pane renders user and assistant turns. The side panes render technical trace and structured memory context returned by `POST /chat`.

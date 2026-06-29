@@ -33,3 +33,8 @@ The system is a Dockerized full-stack application with a Next.js frontend, FastA
 ## Impact On Later Stages
 
 Technical design must define package boundaries and API contracts.
+
+
+## Milestone 2 Agent Architecture
+
+The chat agent uses an internal planner abstraction. `AgentOrchestrator` coordinates conversation memory, planner decisions, tool registry execution, answer writing, citation verification, and technical traces. Azure OpenAI-compatible planning is the default provider integration, while fake planners keep automated tests deterministic.
