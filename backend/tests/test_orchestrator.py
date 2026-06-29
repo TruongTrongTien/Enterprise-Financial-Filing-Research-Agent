@@ -52,3 +52,41 @@ def test_trace_recorder_assigns_step_indexes() -> None:
 
     assert recorder.entries[0].step_index == 1
     assert recorder.entries[1].step_index == 2
+
+
+
+from app.agents.memory import ConversationMemoryStore
+from app.agents.orchestrator import AgentOrchestrator
+from app.agents.planner import FakePlanner, PlannerDecision, ToolCall
+from app.tools.filing_tools import build_filing_tool_registry
+from tests.test_filing_tools import seed_aapl_filings
+
+
+def test_orchestrator_runs_planned_tool_and_persists_memory(sqlite_session) -> None:
+    seed_aapl_filings(sqlite_session)
+    planner = FakePlanner(
+        [
+            PlannerDecision.tool(
+                ToolCall(
+                    tool_name="compare_risk_factors",
+                    arguments={"ticker": "AAPL", "base_year": 2022, "comparison_year": 2023},
+                )
+            )
+        ]
+    )
+    orchestrator = AgentOrchestrator(
+        planner=planner,
+        tool_registry=build_filing_tool_registry(sqlite_session),
+        memory_store=ConversationMemoryStore(sqlite_session),
+        answer_writer=AnswerWriter(),
+        citation_verifier=CitationVerifier(),
+    )
+
+    response = orchestrator.run(None, "Compare Apple AI risk language between 2022 and 2023.")
+
+    assert response.conversation_id
+    assert "artificial intelligence" in response.assistant_message
+    assert response.memory.ticker == "AAPL"
+    assert response.memory.selected_years == [2022, 2023]
+    assert response.technical_trace[0].step_type == "planner"
+    assert response.technical_trace[1].name == "compare_risk_factors"
