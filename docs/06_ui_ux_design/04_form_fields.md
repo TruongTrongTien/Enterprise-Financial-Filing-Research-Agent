@@ -2,36 +2,29 @@
 
 ## Goal
 
-Define user inputs for MVP forms.
+Define user inputs for the MVP.
 
-## Q&A Fields
+## Composer (the only form)
 
-| Field | Type | Required |
-| --- | --- | --- |
-| Ticker | Select or text input | Yes |
-| Filing | Select | Yes |
-| Question | Text area | Yes |
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Message | Multiline textarea | Yes | Placeholder example: "Ask about a filing… try: Compare risk factors for MSFT 2022 vs 2023". |
 
-## Comparison Fields
-
-| Field | Type | Required |
-| --- | --- | --- |
-| Ticker | Select or text input | Yes |
-| Base filing | Select | Yes |
-| Comparison filing | Select | Yes |
+The user expresses ticker, filings, and intent in natural language inside the message. The agent's planner translates the message into tool calls. There are **no** ticker, filing, base/comparison dropdowns in the MVP UI.
 
 ## Key Decisions
 
-- Prefer selectors for ingested filings to reduce invalid requests.
+- A single free-form composer replaces the earlier proposed ticker/filing/question form. Discovery (filing list endpoint, ticker picker) is deferred until ingestion coverage grows.
 
 ## Assumptions
 
-- Controlled demo data makes selectors practical.
+- The seed prompt and sample questions in `docs/09_testing/03_test_cases.md` cover the realistic phrasings users will try in the MVP demo.
 
 ## Risks
 
-- Free-text ticker search can be added later if data coverage grows.
+- A user may phrase a question ambiguously enough that the planner picks the wrong tool. The Confidence pill and the Limitations list inside the assistant turn must communicate this honestly.
 
 ## Impact On Later Stages
 
-API error handling still needs to support invalid IDs.
+- API error handling must surface invalid or unsupported ticker/filing references inside the assistant turn (not as a banner).
+- A future filing picker can be added as a left-rail panel without changing the composer contract.
