@@ -8,6 +8,7 @@ __pycache__/
 .ruff_cache/
 node_modules/
 .next/
+.next-build/
 dist/
 build/
 coverage/
@@ -16,3 +17,7 @@ coverage/
 *.db
 *.sqlite
 *.sqlite3
+*.tsbuildinfo
+.vscode/
+.agents/
+.kiro/
