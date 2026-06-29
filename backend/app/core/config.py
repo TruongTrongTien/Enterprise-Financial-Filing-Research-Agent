@@ -1,4 +1,17 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Search for a .env file starting from the backend package and walking up to the
+# project root. This lets `uvicorn app.main:app` work whether it is launched
+# from the repo root or from the `backend/` directory.
+_HERE = Path(__file__).resolve()
+_ENV_CANDIDATES = [
+    Path.cwd() / ".env",
+    _HERE.parents[2] / ".env",  # backend/.env
+    _HERE.parents[3] / ".env",  # project root .env
+]
+_ENV_FILES = tuple(str(path) for path in _ENV_CANDIDATES if path.exists())
 
 
 class Settings(BaseSettings):
@@ -12,7 +25,7 @@ class Settings(BaseSettings):
     azure_openai_embedding_deployment: str = ""
     agent_planner_provider: str = "azure_openai"
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=_ENV_FILES, extra="ignore")
 
     @property
     def cors_allowed_origins_list(self) -> list[str]:
