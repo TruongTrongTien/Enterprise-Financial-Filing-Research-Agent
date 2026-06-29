@@ -13,3 +13,6 @@ build/
 coverage/
 *.pyc
 *.log
+*.db
+*.sqlite
+*.sqlite3
