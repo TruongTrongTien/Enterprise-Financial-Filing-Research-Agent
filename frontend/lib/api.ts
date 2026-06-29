@@ -1,4 +1,4 @@
-import type { AnswerResponse, RiskComparisonResponse } from "./types";
+import type { AnswerResponse, ChatResponse, RiskComparisonResponse } from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
@@ -33,5 +33,12 @@ export async function compareRiskFactors(
     ticker,
     base_filing_id: baseFilingId,
     comparison_filing_id: comparisonFilingId,
+  });
+}
+
+export async function sendChatMessage(conversationId: string | null, message: string): Promise<ChatResponse> {
+  return requestJson<ChatResponse>("/chat", {
+    conversation_id: conversationId,
+    message,
   });
 }
